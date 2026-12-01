@@ -1,11 +1,11 @@
 {
   "author": "Fernando Castro",
-  "description": "juego sobre la seta enojada",
+  "description": "Juego de la seta encabronada",
   "files": [
     {
-      "bytes": 140162,
+      "bytes": 141608,
       "path": "juego.html",
-      "sha256": "764949d02989da0cf9cc35e45a6e6a06bdfd8ad95834d468d7cd56e48c320bcf"
+      "sha256": "aa2b37d4db1372a25a011ebb591f19498f74c7c6620bfbe8578a8e977b645304"
     },
     {
       "bytes": 1375976,
@@ -13,19 +13,19 @@
       "sha256": "66348b1b5141e49b7d5ebbe688cddcb502eab1cb00f21c538686a5b2c5abe4de"
     },
     {
-      "bytes": 34207561,
-      "path": "datos-6bd25fc89baa0602.js",
-      "sha256": "6bd25fc89baa0602440e995352bff2a88d091cf9ebfd8b90e043e6d7dcced0af"
+      "bytes": 34210521,
+      "path": "datos-0b681a9f9948d839.js",
+      "sha256": "0b681a9f9948d83967b0603a6a4627e8b35250f48315268486c4be08e7e2b6c4"
     },
     {
-      "bytes": 563668,
-      "path": "runtime-1756506ddddcffc6.js",
-      "sha256": "1756506ddddcffc656b0ba2c09eed30f9dd8374f3b299b6d419cafd4ae2ea3bd"
+      "bytes": 567162,
+      "path": "runtime-62a0a0002e2e77a2.js",
+      "sha256": "62a0a0002e2e77a22cbf7016dddd28e9c0362f9688885543b8ec07337ac22c4f"
     },
     {
-      "bytes": 53288,
+      "bytes": 53644,
       "path": "index.html",
-      "sha256": "67c40538c2d53fcf36d44433e222f4ae507cce46199cc7ef2ebdaa703bcdc57e"
+      "sha256": "71feabf0b7ca10834204570aa1a3cc34e3127c3b7ee7a044a66a3415f23c164c"
     },
     {
       "bytes": 237791,
@@ -33,7 +33,7 @@
       "sha256": "f1f330299a8723f92316b580da6078ff9f9e40b30f311f452ba012f70adc8261"
     }
   ],
-  "generatedAt": "2026-12-01T03:04:36.834666100+00:00",
+  "generatedAt": "2026-12-01T03:51:14.796431900+00:00",
   "generator": "tropikal-studio",
   "schema": "tropikal.publish.v1",
   "target": "github:sharpccess/juegos/la-venganza-de-saruman",
