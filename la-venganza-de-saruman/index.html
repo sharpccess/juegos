@@ -66,7 +66,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center
 <script>/* tk-web-loader */
 (function () {
   "use strict";
-  var CFG = {"loading":"Descargando juego","preparing":"Preparando","of":" de ","fileTitle":"Abre el juego directamente","fileNote":"Los navegadores no permiten leer los archivos de la carpeta desde index.html abierto con doble clic. Es una protección del navegador, no un fallo del juego. Pulsa el botón para abrir juego.html.","errorTitle":"No se pudo cargar el juego","errorNote":"Comprueba que juego.html está en la misma carpeta que index.html o publica la carpeta en un sitio web y ábrela desde allí.","openLabel":"Abrir el juego","noscript":"Abre juego.html directamente para jugar.","game":"juego.html","mode":"iframe","title":"La venganza de Sarumán","decimal":",","hold":150,"gameBytes":140162,"preload":[{"path":"motor-66348b1b5141e49b.js","bytes":1375976,"mime":"text/javascript"},{"path":"datos-6bd25fc89baa0602.js","bytes":34207561,"mime":"text/javascript"},{"path":"runtime-1756506ddddcffc6.js","bytes":563668,"mime":"text/javascript"}]};
+  var CFG = {"loading":"Descargando juego","preparing":"Preparando","of":" de ","fileTitle":"Abre el juego directamente","fileNote":"Los navegadores no permiten leer los archivos de la carpeta desde index.html abierto con doble clic. Es una protección del navegador, no un fallo del juego. Pulsa el botón para abrir juego.html.","errorTitle":"No se pudo cargar el juego","errorNote":"Comprueba que juego.html está en la misma carpeta que index.html o publica la carpeta en un sitio web y ábrela desde allí.","openLabel":"Abrir el juego","noscript":"Abre juego.html directamente para jugar.","game":"juego.html","mode":"iframe","title":"La venganza de Sarumán","decimal":",","hold":150,"gameBytes":141608,"preload":[{"path":"motor-66348b1b5141e49b.js","bytes":1375976,"mime":"text/javascript"},{"path":"datos-0b681a9f9948d839.js","bytes":34210521,"mime":"text/javascript"},{"path":"runtime-62a0a0002e2e77a2.js","bytes":567162,"mime":"text/javascript"}]};
   var GAME = CFG.game;
   var PRELOAD = CFG.preload || [];
   var GAME_BYTES = CFG.gameBytes || 0;
@@ -146,13 +146,16 @@ body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center
     if (open) open.textContent = CFG.openLabel;
   }
   function withBase(html) {
-    if (/<base\s/i.test(html)) return html;
-    if (/<head[^>]*>/i.test(html)) {
-      return html.replace(/<head[^>]*>/i, function (tag) {
-        return tag + '<base href="./">';
-      });
-    }
-    return '<base href="./">' + html;
+    /* Marca para el juego: dentro del cargador SÍ puede pedir pantalla
+     * completa (el iframe lleva allow="fullscreen"); en la vista previa del
+     * estudio no, ahí el anfitrión resuelve el mensaje. */
+    var flag = "<scr" + "ipt>window.__tropikalLoaderFrame=true;</scr" + "ipt>";
+    var head = /<head[^>]*>/i.test(html)
+      ? html.replace(/<head[^>]*>/i, function (tag) {
+          return tag + (/(<base\s)/i.test(html) ? "" : '<base href="./">') + flag;
+        })
+      : '<base href="./">' + flag + html;
+    return head;
   }
   function prepare(html) {
     setPhase(CFG.preparing);
@@ -163,6 +166,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center
         var frame = document.createElement("iframe");
         frame.className = "tk-loader-frame";
         frame.setAttribute("allow", "fullscreen; autoplay; gamepad");
+        frame.setAttribute("allowfullscreen", "");
         frame.setAttribute("title", CFG.title);
         frame.srcdoc = withBase(html);
         document.body.appendChild(frame);
