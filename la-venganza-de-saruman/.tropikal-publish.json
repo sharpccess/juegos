@@ -1,11 +1,31 @@
 {
   "author": "Fernando Castro",
-  "description": "juego de una seta emputada",
+  "description": "juego sobre la seta enojada",
   "files": [
     {
-      "bytes": 36287188,
+      "bytes": 140162,
+      "path": "juego.html",
+      "sha256": "764949d02989da0cf9cc35e45a6e6a06bdfd8ad95834d468d7cd56e48c320bcf"
+    },
+    {
+      "bytes": 1375976,
+      "path": "motor-66348b1b5141e49b.js",
+      "sha256": "66348b1b5141e49b7d5ebbe688cddcb502eab1cb00f21c538686a5b2c5abe4de"
+    },
+    {
+      "bytes": 34207561,
+      "path": "datos-6bd25fc89baa0602.js",
+      "sha256": "6bd25fc89baa0602440e995352bff2a88d091cf9ebfd8b90e043e6d7dcced0af"
+    },
+    {
+      "bytes": 563668,
+      "path": "runtime-1756506ddddcffc6.js",
+      "sha256": "1756506ddddcffc656b0ba2c09eed30f9dd8374f3b299b6d419cafd4ae2ea3bd"
+    },
+    {
+      "bytes": 53288,
       "path": "index.html",
-      "sha256": "3222e422912087d236ca68c8f7dda65039f5b8acdfb11f430ffe80ecf4286986"
+      "sha256": "67c40538c2d53fcf36d44433e222f4ae507cce46199cc7ef2ebdaa703bcdc57e"
     },
     {
       "bytes": 237791,
@@ -13,7 +33,7 @@
       "sha256": "f1f330299a8723f92316b580da6078ff9f9e40b30f311f452ba012f70adc8261"
     }
   ],
-  "generatedAt": "2026-12-01T01:56:26.884946900+00:00",
+  "generatedAt": "2026-12-01T03:04:36.834666100+00:00",
   "generator": "tropikal-studio",
   "schema": "tropikal.publish.v1",
   "target": "github:sharpccess/juegos/la-venganza-de-saruman",
