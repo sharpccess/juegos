@@ -1,11 +1,11 @@
 {
   "author": "Fernando Castro",
-  "description": "test de game",
+  "description": "juego de una seta emputada",
   "files": [
     {
-      "bytes": 36284493,
+      "bytes": 36287188,
       "path": "index.html",
-      "sha256": "66ffe459395f7255c425b32dd132b8e5e86530cec3f21d7b5a0ac0aa5cfbb157"
+      "sha256": "3222e422912087d236ca68c8f7dda65039f5b8acdfb11f430ffe80ecf4286986"
     },
     {
       "bytes": 237791,
@@ -13,7 +13,7 @@
       "sha256": "f1f330299a8723f92316b580da6078ff9f9e40b30f311f452ba012f70adc8261"
     }
   ],
-  "generatedAt": "2026-12-01T01:51:00.635023900+00:00",
+  "generatedAt": "2026-12-01T01:52:43.474800400+00:00",
   "generator": "tropikal-studio",
   "schema": "tropikal.publish.v1",
   "target": "github:sharpccess/juegos/la-venganza-de-saruman",
