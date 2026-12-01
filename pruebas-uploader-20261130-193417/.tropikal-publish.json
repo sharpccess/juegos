@@ -1,0 +1,17 @@
+{
+  "author": "Fernando Castro",
+  "description": "Juego de prueba publicado por la sonda de Tropikal Studio para verificar la subida, el progreso y la portada.",
+  "files": [
+    {
+      "bytes": 5208728,
+      "path": "index.html",
+      "sha256": "749a7b8e7decf665c0fe9a512b1a7eef6824a5919f32ba7d84b9ac40088315c5"
+    }
+  ],
+  "generatedAt": "2026-12-01T01:34:34.021357700+00:00",
+  "generator": "tropikal-studio",
+  "schema": "tropikal.publish.v1",
+  "target": "github:sharpccess/juegos/pruebas-uploader-20261130-193417",
+  "title": "Campaña de plataformas",
+  "url": "https://sharpccess.github.io/juegos/pruebas-uploader-20261130-193417/"
+}
