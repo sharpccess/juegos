@@ -4,9 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob: 'self'; media-src data: blob: 'self'; connect-src 'self'; frame-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob: 'self'; media-src data: blob: 'self'; connect-src 'self'; frame-src 'self' blob: data:; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <!-- __TROPIKAL_LOADER — cargador generado por Tropikal Studio -->
 <title>La venganza de Sarumán</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0716">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta property="og:type" content="website">
 <meta property="og:title" content="La venganza de Sarumán">
 <meta property="og:site_name" content="Tropikal Studio">
@@ -60,13 +65,15 @@ body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center
 <footer class="tk-loader-foot">
 <span>HECHO CON TROPIKAL STUDIO</span>
 <a href="https://tropikalstudio.com/studio/" target="_blank" rel="noopener noreferrer">tropikalstudio.com/studio</a>
+<button type="button" class="tk-loader-install" id="tk-loader-install" data-testid="tk-loader-install" hidden>Instalar juego</button>
+<p class="tk-loader-ios" id="tk-loader-ios" data-testid="tk-loader-ios" hidden>Para instalarlo: Compartir → Añadir a pantalla de inicio</p>
 </footer>
 </main>
 <noscript><p class="tk-loader-noscript">Abre juego.html directamente para jugar. <a href="juego.html">juego.html</a></p></noscript>
 <script>/* tk-web-loader */
 (function () {
   "use strict";
-  var CFG = {"loading":"Descargando juego","preparing":"Preparando","of":" de ","fileTitle":"Abre el juego directamente","fileNote":"Los navegadores no permiten leer los archivos de la carpeta desde index.html abierto con doble clic. Es una protección del navegador, no un fallo del juego. Pulsa el botón para abrir juego.html.","errorTitle":"No se pudo cargar el juego","errorNote":"Comprueba que juego.html está en la misma carpeta que index.html o publica la carpeta en un sitio web y ábrela desde allí.","openLabel":"Abrir el juego","noscript":"Abre juego.html directamente para jugar.","game":"juego.html","mode":"iframe","title":"La venganza de Sarumán","decimal":",","hold":150,"gameBytes":141608,"preload":[{"path":"motor-66348b1b5141e49b.js","bytes":1375976,"mime":"text/javascript"},{"path":"datos-40ba435642ecaa49.js","bytes":34210301,"mime":"text/javascript"},{"path":"runtime-73729725ee9a89d6.js","bytes":567155,"mime":"text/javascript"}]};
+  var CFG = {"loading":"Descargando juego","preparing":"Preparando","of":" de ","fileTitle":"Abre el juego directamente","fileNote":"Los navegadores no permiten leer los archivos de la carpeta desde index.html abierto con doble clic. Es una protección del navegador, no un fallo del juego. Pulsa el botón para abrir juego.html.","errorTitle":"No se pudo cargar el juego","errorNote":"Comprueba que juego.html está en la misma carpeta que index.html o publica la carpeta en un sitio web y ábrela desde allí.","openLabel":"Abrir el juego","noscript":"Abre juego.html directamente para jugar.","install":"Instalar juego","installIos":"Para instalarlo: Compartir → Añadir a pantalla de inicio","game":"juego.html","mode":"iframe","title":"La venganza de Sarumán","decimal":",","hold":150,"gameBytes":141608,"preload":[{"path":"motor-66348b1b5141e49b.js","bytes":1375976,"mime":"text/javascript"},{"path":"datos-40ba435642ecaa49.js","bytes":34210301,"mime":"text/javascript"},{"path":"runtime-73729725ee9a89d6.js","bytes":567155,"mime":"text/javascript"}],"pwa":true};
   var GAME = CFG.game;
   var PRELOAD = CFG.preload || [];
   var GAME_BYTES = CFG.gameBytes || 0;
@@ -376,9 +383,63 @@ body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center
         files: state.files,
         opened: state.opened,
         fallback: state.fallback,
-        href: open ? open.getAttribute("href") : null
+        href: open ? open.getAttribute("href") : null,
+        pwa: pwaProbe
       };
     };
+  }
+  /* PWA: registro del service worker y botón de instalar con el diálogo
+   * nativo del navegador. Sin preventDefault: la barra nativa manda y este
+   * botón sólo la invoca cuando existe. */
+  var pwaProbe = { active: false, installer: false, ios: false, sw: false, standalone: false };
+  if (CFG.pwa) {
+    pwaProbe.active = true;
+    var installBtn = document.getElementById("tk-loader-install");
+    var iosNote = document.getElementById("tk-loader-ios");
+    var deferredPrompt = null;
+    try {
+      pwaProbe.standalone =
+        (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+        navigator.standalone === true;
+    } catch (error) { pwaProbe.standalone = false; }
+    var alreadyInstalled = pwaProbe.standalone;
+    window.addEventListener("beforeinstallprompt", function (event) {
+      deferredPrompt = event;
+      if (installBtn && !alreadyInstalled) {
+        installBtn.hidden = false;
+        pwaProbe.installer = true;
+      }
+    });
+    window.addEventListener("appinstalled", function () {
+      alreadyInstalled = true;
+      deferredPrompt = null;
+      if (installBtn) installBtn.hidden = true;
+      pwaProbe.installer = false;
+    });
+    if (installBtn) {
+      installBtn.addEventListener("click", function () {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function () {
+          deferredPrompt = null;
+          installBtn.hidden = true;
+          pwaProbe.installer = false;
+        }, function () {});
+      });
+    }
+    var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || "");
+    if (iosNote && isIos && !alreadyInstalled) {
+      iosNote.hidden = false;
+      pwaProbe.ios = true;
+    }
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      try {
+        navigator.serviceWorker
+          .register("sw.js", { scope: "./", updateViaCache: "none" })
+          .then(function () { pwaProbe.sw = true; })
+          .catch(function () {});
+      } catch (error) {}
+    }
   }
   if (location.protocol === "file:") {
     fallback("file");
