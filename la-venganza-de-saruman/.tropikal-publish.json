@@ -1,11 +1,11 @@
 {
   "author": "Fernando Castro",
-  "description": "Juego de la seta emputada",
+  "description": "juego de la seta emputada",
   "files": [
     {
       "bytes": 141608,
       "path": "juego.html",
-      "sha256": "524d8abcd79cb4ea91a83449a505d37837f23fee9b93aeecf7a23c252ff3e955"
+      "sha256": "7bd3b287094a922784f77673d3412bc6b1beec6f3bdeb56cba2ebf8088cdbbbe"
     },
     {
       "bytes": 1375976,
@@ -23,9 +23,29 @@
       "sha256": "73729725ee9a89d63384c41bb47a7f7f81e288835891135836c6c4b393a86e12"
     },
     {
-      "bytes": 53644,
+      "bytes": 457,
+      "path": "manifest.webmanifest",
+      "sha256": "31f2bf3f3349bec2ea81692491587a6ac78cdc03c9b78daa03a9581a2a740f8e"
+    },
+    {
+      "bytes": 2492,
+      "path": "sw.js",
+      "sha256": "61a7c179fb8dee64dc2e134f7e0791822da017dd96c4a314fd0169600816f20f"
+    },
+    {
+      "bytes": 22913,
+      "path": "icon-192.png",
+      "sha256": "927c9274080484a5f8df8340907e4f2d86457ac5a2852b73fecaca6c58d82285"
+    },
+    {
+      "bytes": 79013,
+      "path": "icon-512.png",
+      "sha256": "b3679d0a798c239995ed75f013d1970057817d5c84fb1dd57a66379168351f93"
+    },
+    {
+      "bytes": 56380,
       "path": "index.html",
-      "sha256": "2f8a6c5a2e4af819e7ecb60c55ca2c01009ab290f280c706880e2e94b7cf71c5"
+      "sha256": "46305979bfcdbdaed6366f1f89e729ec2778a6c5149ea626d0d4f2961c2a7781"
     },
     {
       "bytes": 237791,
@@ -33,7 +53,7 @@
       "sha256": "f1f330299a8723f92316b580da6078ff9f9e40b30f311f452ba012f70adc8261"
     }
   ],
-  "generatedAt": "2026-12-01T04:48:49.921041300+00:00",
+  "generatedAt": "2026-12-01T05:44:24.719599300+00:00",
   "generator": "tropikal-studio",
   "schema": "tropikal.publish.v1",
   "target": "github:sharpccess/juegos/la-venganza-de-saruman",
